@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo - Veloz Motors</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <header>
+    <div class="container">
+        <div class="logo-container">
+            <div class="logo">
+                <h1>Veloz Motors</h1>
+                <img src="assets/logo.png" alt="Veloz Motors Logo">
+            </div>
+            <div class="mobile-controls">
+                <span class="search-icon" id="search-icon"><i class="fas fa-search"></i></span>
+                <button class="menu-toggle" id="menu-toggle"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+        
+        <div class="search-container" id="search-container">
+            <input type="text" class="search-input" placeholder="Buscar veículos...">
+            <button class="search-button"><i class="fas fa-search"></i></button>
+        </div>
+        
+        <nav id="main-nav">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="catalogo.html" class="active">Estoque</a></li>
+                <li><a href="#vender">Venda seu Veículo</a></li>
+                <li><a href="#financiamento">Financiamento</a></li>
+                <li><a href="contato.html">Contato</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+    
+
+    
+        <section class="catalog-hero">
+            <div class="container">
+                <h2>Nosso Estoque Completo</h2>
+                <p>Encontre o veículo perfeito para você</p>
+            </div>
+        </section>
+
+        <section class="catalog-filters">
+            <div class="container">
+                <h3>Filtrar Veículos</h3>
+                <div class="filter-grid">
+                    <div class="filter-group">
+                        <label for="tipo">Tipo:</label>
+                        <select id="tipo">
+                            <option value="">Todos</option>
+                            <option value="carro">Carros</option>
+                            <option value="moto">Motos</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="preco">Preço máximo:</label>
+                        <select id="preco">
+                            <option value="">Todos</option>
+                            <option value="50000">Até R$ 50.000</option>
+                            <option value="100000">Até R$ 100.000</option>
+                            <option value="150000">Até R$ 150.000</option>
+                            <option value="200000">Acima de R$ 150.000</option>
+                        </select>
+                      
+                    </div>
+                    <div class="filter-group">
+                        <label for="condicao">Condição:</label>
+                        <select id="condicao">
+                            <option value="">Todos</option>
+                            <option value="novo">Novos</option>
+                            <option value="usado">Usados</option>
+                        </select>
+                    </div>
+                    <button id="limpar-filtros" class="btn-secondary">Limpar Filtros</button>
+                       
+                </div>
+            </div>
+        </section>
+        <!--aqui-->
+      <div class="container">
+    <div class="search-container catalog-search">
+        <input type="text" class="search-input" placeholder="Buscar por marca, modelo, ano...">
+        <button class="search-button"><i class="fas fa-search"></i></button>
+    </div>
+</div>
+<!--fim-->
+        <section class="catalog-vehicles">
+            <div class="container">
+                <div id="vehicle-count" class="vehicle-count"></div>
+                <div class="vehicle-grid" id="catalog-grid">
+                    <!-- Veículos serão carregados aqui via JavaScript -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Veloz Motors. Todos os direitos reservados.</p>
+            <p>Desenvolvido por <a href="https://ricardoamorim77.netlify.app/" target="_blank">Ricardo Amorim</a></p>
+            <div class="social-links">
+                <a href="https://www.instagram.com/velozmotors/" target="_blank"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/62994613564" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="catalogo.js"></script>
+</body>
+</html>

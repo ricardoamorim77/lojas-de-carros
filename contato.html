@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contato - Veloz Motors</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .contact-hero {
+            background: var(--dark-color );
+            color: var(--white-color);
+            text-align: center;
+            padding: 60px 0;
+        }
+        
+        .contact-hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+        
+        .contact-hero p {
+            font-size: 1.2rem;
+        }
+        
+        .contact-options {
+            padding: 40px 0;
+            background: var(--light-color);
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .contact-card {
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .contact-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .contact-icon {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .contact-title {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+            color: var(--dark-color);
+        }
+        
+        .contact-info {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+        
+        .contact-btn {
+            display: inline-block;
+            background: var(--primary-color);
+            color: var(--white-color);
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background 0.3s ease;
+        }
+        
+        .contact-btn:hover {
+            background: #C62828;
+        }
+        
+        .map-container {
+            margin-top: 40px;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            background: #fff;
+            padding: 20px;
+        }
+        
+        .map-container h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--dark-color);
+            text-align: center;
+        }
+        
+        .map-container iframe {
+            width: 100%;
+            height: 400px;
+            border: 0;
+            border-radius: 5px;
+        }
+        
+        .map-container p {
+            text-align: center;
+            margin-top: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .business-hours {
+            margin-top: 40px;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+        }
+        
+        .business-hours h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--dark-color);
+            text-align: center;
+        }
+        
+        .hours-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .hours-card {
+            text-align: center;
+            padding: 15px;
+            border-radius: 5px;
+            background: var(--light-color);
+        }
+        
+        .hours-day {
+            font-weight: bold;
+            margin-bottom: 5px;
+            color: var(--dark-color);
+        }
+        
+        .hours-time {
+            color: var(--primary-color);
+        }
+        
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hours-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-hero h2 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+   <header>
+    <div class="container">
+        <div class="logo-container">
+            <div class="logo">
+                <h1>Veloz Motors</h1>
+                <img src="assets/logo.png" alt="Veloz Motors Logo">
+            </div>
+            <div class="mobile-controls">
+                <button class="menu-toggle" id="menu-toggle"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+        
+        <nav id="main-nav">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="catalogo.html">Estoque</a></li>
+                <li><a href="#vender">Venda seu Veículo</a></li>
+                <li><a href="#financiamento">Financiamento</a></li>
+                <li><a href="contato.html" class="active">Contato</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+    <main>
+        <section class="contact-hero">
+            <div class="container">
+                <h2>Entre em Contato</h2>
+                <p>Estamos à disposição para atender você da melhor forma</p>
+            </div>
+        </section>
+
+        <section class="contact-options">
+            <div class="container">
+                <div class="contact-grid">
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fab fa-whatsapp"></i>
+                        </div>
+                        <h3 class="contact-title">WhatsApp</h3>
+                        <p class="contact-info">(62) 99461-3564</p>
+                        <a href="https://wa.me/62994613564" target="_blank" class="contact-btn">Enviar Mensagem</a>
+                    </div>
+                    
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="fab fa-instagram"></i>
+                        </div>
+                        <h3 class="contact-title">Instagram</h3>
+                        <p class="contact-info">@velozmotors</p>
+                        <a href="https://www.instagram.com/velozmotors/" target="_blank" class="contact-btn">Seguir</a>
+                    </div>
+                    
+                    <div class="contact-card">
+                        <div class="contact-icon">
+                            <i class="far fa-envelope"></i>
+                        </div>
+                        <h3 class="contact-title">Email</h3>
+                        <p class="contact-info">contato@velozmotors.com.br</p>
+                        <a href="mailto:contato@velozmotors.com.br" class="contact-btn">Enviar Email</a>
+                    </div>
+                </div>
+                
+                <div class="map-container">
+                    <h3>Nossa Localização</h3>
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3821.1785091598987!2d-49.25989492378867!3d-16.680497250473105!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x935ef0eeaeadb201%3A0x42a2f9f1b93a9f0d!2sSetor%20Central%2C%20Goi%C3%A2nia%20-%20GO!5e0!3m2!1spt-BR!2sbr!4v1695829451234!5m2!1spt-BR!2sbr" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    <p>Endereço: Rua Exemplo, 123 - Setor Central, Goiânia - GO</p>
+                </div>
+                
+                <div class="business-hours">
+                    <h3>Horário de Funcionamento</h3>
+                    <div class="hours-grid">
+                        <div class="hours-card">
+                            <p class="hours-day">Segunda a Sexta</p>
+                            <p class="hours-time">08:00 - 18:00</p>
+                        </div>
+                        <div class="hours-card">
+                            <p class="hours-day">Sábado</p>
+                            <p class="hours-time">08:00 - 13:00</p>
+                        </div>
+                        <div class="hours-card">
+                            <p class="hours-day">Domingo</p>
+                            <p class="hours-time">Fechado</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Veloz Motors. Todos os direitos reservados.</p>
+            <p>Desenvolvido por <a href="https://ricardoamorim77.netlify.app/" target="_blank">Ricardo Amorim</a></p>
+            <div class="social-links">
+                <a href="https://www.instagram.com/velozmotors/" target="_blank"><i class="fab fa-instagram"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/62994613564" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+</body>
+</html>
