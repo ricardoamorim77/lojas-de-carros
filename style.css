@@ -521,12 +521,35 @@ header nav ul li a.active {
         width: 100%;
     }
     
+    .logo {
+        display: flex;
+        align-items: center;
+    }
+    
+    .logo h1 {
+        font-size: 1.5rem;
+    }
+    
+    .logo img {
+        height: 40px;
+        margin-left: 5px;
+    }
+    
     .menu-toggle {
         display: block;
+        font-size: 1.8rem;
+        padding: 5px;
     }
     
     .search-icon {
         display: block;
+        font-size: 1.5rem;
+        margin-right: 10px;
+    }
+    
+    .mobile-controls {
+        display: flex;
+        align-items: center;
     }
     
     header nav {
@@ -549,22 +572,33 @@ header nav ul li a.active {
     header nav ul li {
         margin: 0;
         text-align: center;
-        padding: 10px 0;
+        padding: 15px 0;
         border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    
+    header nav ul li a {
+        font-size: 1.2rem;
+        display: block;
+        width: 100%;
     }
     
     .search-container {
         display: none;
+        width: 100%;
+        margin-top: 10px;
     }
     
     .search-container.active {
         display: flex;
     }
-}
-
-.catalog-search {
-    margin-top: 20px;
-    max-width: 600px;
-    margin-left: auto;
-    margin-right: auto;
+    
+    .search-input {
+        height: 40px;
+        font-size: 1rem;
+    }
+    
+    .search-button {
+        height: 40px;
+        width: 50px;
+    }
 }

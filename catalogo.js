@@ -5,6 +5,8 @@ document.addEventListener("DOMContentLoaded", function() {
     const precoFilter = document.getElementById("preco");
     const condicaoFilter = document.getElementById("condicao");
     const limparFiltros = document.getElementById("limpar-filtros");
+    const searchInput = document.querySelector('.search-input');
+    const searchButton = document.querySelector('.search-button');
 
     // Dados completos de veículos
     const allVehicles = [
@@ -141,7 +143,7 @@ document.addEventListener("DOMContentLoaded", function() {
                     <p>${vehicle.description}</p>
                     <p class="condition">${vehicle.condition === 'novo' ? 'Novo' : 'Usado'}</p>
                     <p class="price">${vehicle.price}</p>
-                    <a href="https://wa.me/62994613564?text=Olá! Tenho interesse no veículo ${vehicle.name} (${vehicle.details} ). Poderíamos negociar?" target="_blank" class="btn-negotiate">Negociar?</a>
+                    <a href="https://wa.me/62994613564?text=Olá! Tenho interesse no veículo ${vehicle.name} (${vehicle.details}  ). Poderíamos negociar?" target="_blank" class="btn-negotiate">Negociar?</a>
                 </div>
             `;
             catalogGrid.appendChild(vehicleCard);
@@ -188,65 +190,64 @@ document.addEventListener("DOMContentLoaded", function() {
         renderVehicles(filteredVehicles);
     }
 
+    // Função de pesquisa
+    function searchVehicles() {
+        const searchTerm = searchInput.value.toLowerCase().trim();
+        
+        if (searchTerm === '') {
+            filteredVehicles = [...allVehicles];
+        } else {
+            filteredVehicles = allVehicles.filter(vehicle => {
+                return (
+                    vehicle.name.toLowerCase().includes(searchTerm) ||
+                    vehicle.description.toLowerCase().includes(searchTerm) ||
+                    vehicle.details.toLowerCase().includes(searchTerm) ||
+                    vehicle.type.toLowerCase().includes(searchTerm) ||
+                    vehicle.condition.toLowerCase().includes(searchTerm)
+                );
+            });
+        }
+        
+        renderVehicles(filteredVehicles);
+    }
+
     // Event listeners
     tipoFilter.addEventListener("change", applyFilters);
     precoFilter.addEventListener("change", applyFilters);
     condicaoFilter.addEventListener("change", applyFilters);
     limparFiltros.addEventListener("click", clearFilters);
 
+    // Event listeners para pesquisa
+    if (searchButton) {
+        searchButton.addEventListener('click', searchVehicles);
+    }
+
+    if (searchInput) {
+        searchInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                searchVehicles();
+            }
+        });
+    }
+
+    // Menu responsivo
+    const menuToggle = document.getElementById('menu-toggle');
+    const mainNav = document.getElementById('main-nav');
+    const searchIcon = document.getElementById('search-icon');
+    const searchContainer = document.getElementById('search-container');
+
+    if (menuToggle) {
+        menuToggle.addEventListener('click', function() {
+            mainNav.classList.toggle('active');
+        });
+    }
+
+    if (searchIcon) {
+        searchIcon.addEventListener('click', function() {
+            searchContainer.classList.toggle('active');
+        });
+    }
+
     // Carregar todos os veículos inicialmente
     renderVehicles(filteredVehicles);
 });
-// Funcionalidade de pesquisa
-const searchInput = document.querySelector('.search-input');
-const searchButton = document.querySelector('.search-button');
-
-function searchVehicles() {
-    const searchTerm = searchInput.value.toLowerCase().trim();
-    
-    if (searchTerm === '') {
-        filteredVehicles = [...allVehicles];
-    } else {
-        filteredVehicles = allVehicles.filter(vehicle => {
-            return (
-                vehicle.name.toLowerCase().includes(searchTerm) ||
-                vehicle.description.toLowerCase().includes(searchTerm) ||
-                vehicle.details.toLowerCase().includes(searchTerm) ||
-                vehicle.type.toLowerCase().includes(searchTerm) ||
-                vehicle.condition.toLowerCase().includes(searchTerm)
-            );
-        });
-    }
-    
-    renderVehicles(filteredVehicles);
-}
-
-if (searchButton) {
-    searchButton.addEventListener('click', searchVehicles);
-}
-
-if (searchInput) {
-    searchInput.addEventListener('keypress', function(e) {
-        if (e.key === 'Enter') {
-            searchVehicles();
-        }
-    });
-}
-
-// Menu responsivo
-const menuToggle = document.getElementById('menu-toggle');
-const mainNav = document.getElementById('main-nav');
-const searchIcon = document.getElementById('search-icon');
-const searchContainer = document.getElementById('search-container');
-
-if (menuToggle) {
-    menuToggle.addEventListener('click', function() {
-        mainNav.classList.toggle('active');
-    });
-}
-
-if (searchIcon) {
-    searchIcon.addEventListener('click', function() {
-        searchContainer.classList.toggle('active');
-    });
-}
